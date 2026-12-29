@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
 import { TinyRushHero } from "../components/tiny-rush/TinyRushHero";
 import { TinyRushProjectOverview } from "../components/tiny-rush/TinyRushProjectOverview";
@@ -8,14 +8,13 @@ import { TinyRushFlow } from "../components/tiny-rush/TinyRushFlow";
 import { TinyRushUIKit } from "../components/tiny-rush/TinyRushUIKit";
 import { TinyRushIteration } from "../components/tiny-rush/TinyRushIteration";
 import { TinyRushProcess } from "../components/tiny-rush/TinyRushProcess";
+import { useTabs } from "../components/case/useCaseTabs";
 import { ACCENT } from "../components/tiny-rush/shared";
 
 const sections = ["design", "flow", "ui kit", "iteration", "process"] as const;
 
 export function TinyRushProjectPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] =
-    useState<(typeof sections)[number]>("design");
+  const { contentRef, activeSection, openSection } = useTabs(sections);
 
   return (
     <div className="min-h-screen bg-white">
@@ -49,13 +48,7 @@ export function TinyRushProjectPage() {
               {sections.map((section) => (
                 <button
                   key={section}
-                  onClick={() => {
-                    setActiveSection(section);
-                    contentRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }}
+                  onClick={() => openSection(section)}
                   className={`text-sm uppercase tracking-wider transition-colors pb-1 ${
                     activeSection === section
                       ? "border-b-2"

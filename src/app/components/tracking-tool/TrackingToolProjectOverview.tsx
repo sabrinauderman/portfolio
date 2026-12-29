@@ -16,7 +16,7 @@ export function TrackingToolProjectOverview() {
               Timeline
             </h3>
             <p className="text-gray-900">3 Phases</p>
-            <p className="text-sm text-gray-500">2024</p>
+            <p className="text-sm text-gray-500">2025</p>
           </div>
           <div>
             <h3 className="text-sm uppercase tracking-wider text-gray-400 mb-3">

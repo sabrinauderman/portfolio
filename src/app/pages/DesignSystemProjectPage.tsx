@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
+import { BackLink } from "../components/navigation/BackLink";
 
 const ACCENT = "#ff6347";
 const ACCENT_TEXT = "#c72b0f"; // primary 800, readable as small text on white
@@ -269,13 +270,7 @@ export function DesignSystemProjectPage() {
         {/* Hero */}
         <section className="max-w-6xl mx-auto px-6 pt-24 pb-16">
           <div className="space-y-6">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <span>←</span>
-              <span>Back to Projects</span>
-            </Link>
+            <BackLink />
             <h1 className="text-6xl font-light tracking-tight text-gray-900">
               Madbox Design System
             </h1>

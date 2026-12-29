@@ -1,5 +1,6 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
+import { CASE_TABS, useCaseTabs } from "../components/case/useCaseTabs";
 import { CultiveHero } from "../components/cultive/CultiveHero";
 import { CultiveProjectOverview } from "../components/cultive/CultiveProjectOverview";
 import { CultiveResearch } from "../components/cultive/CultiveResearch";
@@ -7,10 +8,7 @@ import { CultiveDesign } from "../components/cultive/CultiveDesign";
 import { CultiveImpact } from "../components/cultive/CultiveImpact";
 
 export function CultiveProjectPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] = useState<
-    "discovery" | "design" | "impact"
-  >("discovery");
+  const { contentRef, activeSection, openSection } = useCaseTabs();
 
   return (
     <div className="min-h-screen bg-white">
@@ -40,16 +38,10 @@ export function CultiveProjectPage() {
         <nav className="sticky top-[59px] z-40 bg-white border-y border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
           <div className="max-w-6xl mx-auto px-6 py-4">
             <div className="flex gap-8">
-              {(["discovery", "design", "impact"] as const).map((section) => (
+              {CASE_TABS.map((section) => (
                 <button
                   key={section}
-                  onClick={() => {
-                    setActiveSection(section);
-                    contentRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }}
+                  onClick={() => openSection(section)}
                   className={`text-sm uppercase tracking-wider transition-colors pb-1 ${
                     activeSection === section
                       ? "text-[#6b8e6b] border-b-2 border-[#6b8e6b]"

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
+import { BackLink } from "../components/navigation/BackLink";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import tinyRushCover from "@/assets/tiny-rush/cover.jpg";
 import countingLandCover from "@/assets/868a48a727e9336537459cfa3c0a01865a90d3fd.png";
@@ -53,13 +54,7 @@ export function GameDesignPage() {
       <section className="max-w-6xl mx-auto px-6 pt-32 pb-24">
         <div className="space-y-16">
           <div className="space-y-6">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <span>←</span>
-              <span>All projects</span>
-            </Link>
+            <BackLink />
             <h1 className="text-6xl font-light tracking-tight text-gray-900">
               Games and learning apps
             </h1>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { BackLink } from "../navigation/BackLink";
 import gameplayVideo from "@/assets/tiny-rush/gameplay.mp4";
 import gameplayPoster from "@/assets/tiny-rush/gameplay-poster.jpg";
 import { ACCENT, GAME_URL } from "./shared";
@@ -23,13 +23,7 @@ export function TinyRushHero() {
   return (
     <section className="max-w-6xl mx-auto px-6 pt-24 pb-16">
       <div className="space-y-6">
-        <Link
-          to="/projects/game-design"
-          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
-        >
-          <span>←</span>
-          <span>Back to Games and learning apps</span>
-        </Link>
+        <BackLink />
 
         <div className="space-y-2">
           <h1 className="text-6xl font-light tracking-tight text-gray-900">

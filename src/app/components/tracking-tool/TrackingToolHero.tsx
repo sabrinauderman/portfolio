@@ -1,18 +1,11 @@
 import React from "react";
-import { Link } from "react-router";
+import { BackLink } from "../navigation/BackLink";
 
 export function TrackingToolHero() {
   return (
     <section className="max-w-6xl mx-auto px-6 pt-24 pb-16">
       <div className="space-y-6">
-        {/* Back to Projects Link */}
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
-        >
-          <span>←</span>
-          <span>Back to Projects</span>
-        </Link>
+        <BackLink />
 
         <div className="space-y-2">
           <h1 className="text-6xl font-light tracking-tight text-gray-900">
