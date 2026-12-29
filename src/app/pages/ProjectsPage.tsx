@@ -20,7 +20,7 @@ const projects = [
     color: "#3f8f8a",
     image: testHubCover,
     isComponent: false,
-    hasNDA: true,
+    sharedWithPermission: true,
   },
   {
     id: "remote-settings",
@@ -31,7 +31,7 @@ const projects = [
     color: "#5b7fa6",
     image: remoteSettingsCover,
     isComponent: false,
-    hasNDA: true,
+    sharedWithPermission: true,
   },
   {
     id: "storytelling",
@@ -42,7 +42,7 @@ const projects = [
     color: "#7a5ba6",
     image: storytellingCover,
     isComponent: false,
-    hasNDA: false,
+    sharedWithPermission: false,
   },
   {
     id: "design-system",
@@ -53,7 +53,7 @@ const projects = [
     color: "#ff6347",
     image: designSystemCover,
     isComponent: false,
-    hasNDA: false,
+    sharedWithPermission: false,
   },
   {
     id: "tracking-tool",
@@ -64,7 +64,7 @@ const projects = [
     color: "#d4834f",
     image: trackingToolCover,
     isComponent: false,
-    hasNDA: true,
+    sharedWithPermission: true,
   },
 ];
 
@@ -119,10 +119,10 @@ export function ProjectsPage() {
                     className="w-full h-full object-cover"
                   />
 
-                  {/* NDA Badge */}
-                  {project.hasNDA && (
+                  {/* Permission badge */}
+                  {project.sharedWithPermission && (
                     <div className="absolute top-4 right-4 bg-gray-900/90 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-full border border-white/20 shadow-lg">
-                      NDA
+                      Shared with permission
                     </div>
                   )}
                 </div>
