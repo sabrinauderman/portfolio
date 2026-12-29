@@ -46,10 +46,13 @@ export function ScrollManager() {
       paused.current = true;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // A tap right after scrolling can open a page before the scroll event arrives.
+    window.addEventListener("click", onScroll, true);
     window.addEventListener("popstate", onPopState);
     window.addEventListener("pagehide", storeScrolls);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("click", onScroll, true);
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("pagehide", storeScrolls);
     };
