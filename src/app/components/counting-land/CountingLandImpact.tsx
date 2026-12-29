@@ -193,7 +193,7 @@ export function CountingLandImpact() {
               My daughter was super happy, it is a very nice game!
             </p>
             <p className="text-sm text-gray-600 mt-4 font-semibold">
-              — App user
+              — Anna Yamato
             </p>
             <div className="absolute bottom-4 right-6 text-4xl text-[#8b6b87] opacity-20 font-serif">
               "
@@ -209,7 +209,7 @@ export function CountingLandImpact() {
               I loved it!!! We need it for our kids with Down Syndrome
             </p>
             <p className="text-sm text-gray-600 mt-4 font-semibold">
-              — App user
+              — Neusa Tabaka
             </p>
             <div className="absolute bottom-4 right-6 text-4xl text-[#8b6b87] opacity-20 font-serif">
               "
@@ -225,7 +225,7 @@ export function CountingLandImpact() {
               Very interesting app. This tip was amazing
             </p>
             <p className="text-sm text-gray-600 mt-4 font-semibold">
-              — App user
+              — Marcia Cristine Coelho
             </p>
             <div className="absolute bottom-4 right-6 text-4xl text-[#8b6b87] opacity-20 font-serif">
               "
@@ -241,7 +241,7 @@ export function CountingLandImpact() {
               Let's hurry into making an Android version!
             </p>
             <p className="text-sm text-gray-600 mt-4 font-semibold">
-              — App user
+              — Camila de Moura Chagas
             </p>
             <div className="absolute bottom-4 right-6 text-4xl text-[#8b6b87] opacity-20 font-serif">
               "
