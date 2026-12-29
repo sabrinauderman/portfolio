@@ -2,6 +2,7 @@ import React from "react";
 import BasicInfoContextCreate from "../../../imports/BasicInfoContextCreate-20-12110";
 import DetailsContextCreate from "../../../imports/DetailsContextCreate-20-12114";
 import Tq from "../../../imports/Tq";
+import { ScaledScreen } from "../case/ScaledScreen";
 
 export function TrackingToolDesign() {
   return (
@@ -59,11 +60,9 @@ export function TrackingToolDesign() {
               </div>
 
               <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="flex justify-center -mt-64 -mb-[416px]">
-                  <div className="transform scale-[0.7] origin-center">
-                    <BasicInfoContextCreate />
-                  </div>
-                </div>
+                <ScaledScreen width={1171} height={1690}>
+                  <BasicInfoContextCreate />
+                </ScaledScreen>
               </div>
             </div>
 
@@ -84,11 +83,9 @@ export function TrackingToolDesign() {
               </div>
 
               <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="flex justify-center -my-8">
-                  <div className="transform scale-[0.7] origin-center">
-                    <DetailsContextCreate />
-                  </div>
-                </div>
+                <ScaledScreen width={1171} height={648}>
+                  <DetailsContextCreate />
+                </ScaledScreen>
               </div>
             </div>
 
@@ -109,11 +106,9 @@ export function TrackingToolDesign() {
               </div>
 
               <div className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="flex justify-center -mt-[100px] -mb-20">
-                  <div className="transform scale-[0.7] origin-center">
-                    <Tq />
-                  </div>
-                </div>
+                <ScaledScreen width={1171} height={1020}>
+                  <Tq />
+                </ScaledScreen>
               </div>
             </div>
           </div>

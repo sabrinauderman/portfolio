@@ -9,20 +9,6 @@ const headline = [
   { value: "1 day → 0", label: "after V1: new tests appear as soon as the test spreadsheet changes, instead of the next day" },
 ];
 
-const usage = [
-  { value: "2 clicks", label: "to see every test that was live on any given day" },
-  { value: "2 min", label: "morning scan of all active tests, 3 KPIs each" },
-  { value: "4", label: "test types covered by one consistent layout" },
-  { value: "45 days", label: "of ended tests kept one click away" },
-];
-
-const next = [
-  { value: "2 h", label: "target from test live to release or rollback decision (v1.5)" },
-  { value: "10 / 25 / 50%", label: "phased rollouts supported for live games" },
-  { value: "1 click", label: "to Bayesian A/B results, instead of manual lookup" },
-  { value: "1", label: "source of truth for test configuration and release schedule" },
-];
-
 const learnings = [
   {
     title: "Trust Before Features",
@@ -62,14 +48,10 @@ export function TestHubImpact() {
           Results
         </h2>
         <StatGrid items={headline} />
-      </div>
-
-      {/* Day-to-day */}
-      <div>
-        <h2 className="text-3xl font-light tracking-tight text-gray-900 mb-8">
-          Day-to-Day Impact
-        </h2>
-        <StatGrid items={usage} />
+        <p className="text-gray-600 leading-relaxed mt-8">
+          Game Managers could read their own tests without asking the Analytics
+          team, with every dashboard in one place.
+        </p>
       </div>
 
       {/* v1.5 */}
@@ -77,7 +59,10 @@ export function TestHubImpact() {
         <h2 className="text-3xl font-light tracking-tight text-gray-900 mb-8">
           Next: Live Games (v1.5)
         </h2>
-        <StatGrid items={next} />
+        <p className="text-gray-600 leading-relaxed">
+          v1.5 takes Test Hub from 50/50 tests to live games, which roll out
+          gradually. It was in progress when I left.
+        </p>
       </div>
 
       {/* Learnings */}

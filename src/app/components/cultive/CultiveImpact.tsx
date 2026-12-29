@@ -61,6 +61,9 @@ export function CultiveImpact() {
               className="w-full h-auto rounded-lg"
             />
           </div>
+          <p className="text-sm text-gray-600 text-center">
+            Screens in Portuguese: a place with its activities, and the summary after the first walk (“Congratulations! You finished your first exercise”).
+          </p>
         </div>
       </section>
 

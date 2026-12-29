@@ -20,7 +20,7 @@ export const gameProjects = [
     id: "counting-land",
     title: "Counting Land",
     description:
-      "An iPad educational app teaching math to children with Down Syndrome through playful, interactive activities with real-world objects.",
+      "An iPad educational app teaching math to children with Down Syndrome through playful, interactive activities with real-world objects. The app itself is in Portuguese.",
     role: "UX Designer",
     tags: ["Educational", "iPad", "Accessibility"],
     color: "#8b6b87",
@@ -61,11 +61,11 @@ export function GameDesignPage() {
               <span>All projects</span>
             </Link>
             <h1 className="text-6xl font-light tracking-tight text-gray-900">
-              Side Hustles
+              Games and learning apps
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl leading-relaxed">
-              Games and playful learning apps: core loops, onboarding, HUDs,
-              controls and game feel, tested on real devices.
+              Core loops, onboarding, HUDs, controls and game feel, tested on
+              real devices.
             </p>
           </div>
 

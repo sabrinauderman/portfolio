@@ -96,7 +96,7 @@ export function RemoteSettingsResearch() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            ["💬", "Conversations", "Walkthroughs with designers and developers to map how the tool is really used day to day."],
+            ["💬", "Conversations", "Walkthroughs with designers and developers to map how the tool was really used day to day."],
             ["🧵", "Feedback mining", "Collected feedback scattered across Slack threads and Notion pages from the last two years into one place, with status: open, fixed or unknown."],
             ["✨", "AI-assisted synthesis", "Used Claude to cluster that feedback into themes and pain points, so I could spend my time on decisions instead of copy-pasting threads."],
           ].map(([icon, title, text]) => (

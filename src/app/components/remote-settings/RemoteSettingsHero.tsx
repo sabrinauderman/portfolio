@@ -22,9 +22,7 @@ export function RemoteSettingsHero() {
           A redesign of the internal tool Madbox uses to change live game
           configurations without shipping a new build. Fixed rules block a
           broken configuration before it can be saved, and each change gets the
-          review its risk requires. Tested on 30 real issues: the old process
-          caught 4, the new check catches 26. Not launched when I left in
-          October 2026.
+          review its risk requires. Not launched when I left in October 2026.
         </p>
       </div>
     </section>

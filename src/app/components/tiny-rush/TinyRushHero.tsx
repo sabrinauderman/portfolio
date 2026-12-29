@@ -28,7 +28,7 @@ export function TinyRushHero() {
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
         >
           <span>←</span>
-          <span>Back to Side Hustles</span>
+          <span>Back to Games and learning apps</span>
         </Link>
 
         <div className="space-y-2">

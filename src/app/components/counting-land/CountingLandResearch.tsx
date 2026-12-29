@@ -1,5 +1,5 @@
-import imgGroup367 from "@/assets/efeebaf014546719e9b94eb0b2275f71e53611e7.png";
-import imgGroup366 from "@/assets/4edbefbef20817dcba56a5aec4a1ad9bf227c7bf.png";
+import imgMoodboard from "@/assets/652cce5e30f6784938f463ead04f0255ec50f7c5.png";
+import imgValuePyramid from "@/assets/4ffafd2e2e4138d855f963f97a2a0d2a617c69c3.png";
 
 export function CountingLandResearch() {
   return (
@@ -19,8 +19,7 @@ export function CountingLandResearch() {
           </p>
 
           <p className="text-lg text-gray-700 leading-relaxed">
-            Therefore, once <span className="italic">Terra da Contagem</span>{" "}
-            was created, we could approach one's socialization through
+            Therefore, once Counting Land was created, we could approach one's socialization through
             education, in a way that content learning could be taught the same
             way for kids, whether or not they have Down Syndrome. Thus,
             promoting inclusivity and, consequently, socialization of kids with
@@ -97,20 +96,17 @@ export function CountingLandResearch() {
 
           {/* Research Images */}
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-xl shadow-lg p-4">
-              <img
-                src={imgGroup367}
-                alt="User research insights"
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
-            <div className="bg-white rounded-xl shadow-lg p-4">
-              <img
-                src={imgGroup366}
-                alt="Research methodology"
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
+            {[
+              [imgMoodboard, "Moodboard with photos grouped under education, inclusion, experience, math activity and progress", "Moodboard: education, inclusion, experience, math activities and progress"],
+              [imgValuePyramid, "Pyramid with the value of the app for the audience at the top and for the solution at the base", "Value pyramid: from the app itself up to making math accessible"],
+            ].map(([src, alt, caption]) => (
+              <div key={caption} className="space-y-4">
+                <div className="bg-white rounded-xl shadow-lg p-4">
+                  <img src={src} alt={alt} className="w-full h-72 object-contain rounded-lg" />
+                </div>
+                <p className="text-sm text-gray-600 text-center">{caption}</p>
+              </div>
+            ))}
           </div>
 
           {/* Key Insights */}

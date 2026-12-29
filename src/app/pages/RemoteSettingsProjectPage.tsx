@@ -1,16 +1,17 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
 import { RemoteSettingsHero } from "../components/remote-settings/RemoteSettingsHero";
 import { RemoteSettingsProjectOverview } from "../components/remote-settings/RemoteSettingsProjectOverview";
 import { RemoteSettingsResearch } from "../components/remote-settings/RemoteSettingsResearch";
 import { RemoteSettingsDesign } from "../components/remote-settings/RemoteSettingsDesign";
+import { CaseAtAGlance } from "../components/case/CaseAtAGlance";
+import { SeeDesignButton } from "../components/case/SeeDesignButton";
+import { CASE_TABS, useCaseTabs } from "../components/case/useCaseTabs";
+import mainScreen from "@/assets/remote-settings/validation-gate.jpg";
 import { RemoteSettingsImpact } from "../components/remote-settings/RemoteSettingsImpact";
 
 export function RemoteSettingsProjectPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] = useState<
-    "discovery" | "design" | "impact"
-  >("discovery");
+  const { contentRef, activeSection, openSection } = useCaseTabs();
 
   return (
     <div className="min-h-screen bg-white">
@@ -34,22 +35,26 @@ export function RemoteSettingsProjectPage() {
 
       <div className="pt-20">
         <RemoteSettingsHero />
+        <CaseAtAGlance
+          accent="#5b7fa6"
+          accentText="#466689"
+          problem="A configuration change went straight to players and could crash a live game."
+          role="I started the project, then led product and design."
+          result="On the same 30 real issues, the old process caught 4 and the new check catches 26. Tested, not launched."
+          image={mainScreen}
+          imageAlt="Save blocked by the validation check, with the list of problems"
+        />
         <RemoteSettingsProjectOverview />
 
         {/* Tab Navigation */}
         <nav className="sticky top-[59px] z-40 bg-white border-y border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
           <div className="max-w-6xl mx-auto px-6 py-4">
             <div className="flex gap-8">
-              {(["discovery", "design", "impact"] as const).map((section) => (
+              {CASE_TABS.map((section) => (
                 <button
                   key={section}
-                  onClick={() => {
-                    setActiveSection(section);
-                    contentRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }}
+                  onClick={() => openSection(section)}
+                  aria-current={activeSection === section ? "true" : undefined}
                   className={`text-sm uppercase tracking-wider transition-colors pb-1 ${
                     activeSection === section
                       ? "text-[#5b7fa6] border-b-2 border-[#5b7fa6]"
@@ -68,7 +73,12 @@ export function RemoteSettingsProjectPage() {
           ref={contentRef}
           className="max-w-6xl mx-auto px-6 py-16 scroll-mt-[115px]"
         >
-          {activeSection === "discovery" && <RemoteSettingsResearch />}
+          {activeSection === "discovery" && (
+            <>
+              <RemoteSettingsResearch />
+              <SeeDesignButton onClick={() => openSection("design")} />
+            </>
+          )}
           {activeSection === "design" && <RemoteSettingsDesign />}
           {activeSection === "impact" && <RemoteSettingsImpact />}
         </div>

@@ -1,16 +1,17 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
 import { TestHubHero } from "../components/test-hub/TestHubHero";
 import { TestHubProjectOverview } from "../components/test-hub/TestHubProjectOverview";
 import { TestHubResearch } from "../components/test-hub/TestHubResearch";
 import { TestHubDesign } from "../components/test-hub/TestHubDesign";
+import { CaseAtAGlance } from "../components/case/CaseAtAGlance";
+import { SeeDesignButton } from "../components/case/SeeDesignButton";
+import { CASE_TABS, useCaseTabs } from "../components/case/useCaseTabs";
+import mainScreen from "@/assets/test-hub/home.jpg";
 import { TestHubImpact } from "../components/test-hub/TestHubImpact";
 
 export function TestHubProjectPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] = useState<
-    "discovery" | "design" | "impact"
-  >("discovery");
+  const { contentRef, activeSection, openSection } = useCaseTabs();
 
   return (
     <div className="min-h-screen bg-white">
@@ -34,22 +35,26 @@ export function TestHubProjectPage() {
 
       <div className="pt-20">
         <TestHubHero />
+        <CaseAtAGlance
+          accent="#3f8f8a"
+          accentText="#2f6f6b"
+          problem="Test data was spread over 2 to 10 dashboards per test, and people didn’t trust the old one."
+          role="PM and sole designer, from discovery to launch."
+          result="Live in 4 months, for 8 games. Game Managers no longer needed Analytics to read a test."
+          image={mainScreen}
+          imageAlt="Test Hub home with the calendar of running tests"
+        />
         <TestHubProjectOverview />
 
         {/* Tab Navigation */}
         <nav className="sticky top-[59px] z-40 bg-white border-y border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
           <div className="max-w-6xl mx-auto px-6 py-4">
             <div className="flex gap-8">
-              {(["discovery", "design", "impact"] as const).map((section) => (
+              {CASE_TABS.map((section) => (
                 <button
                   key={section}
-                  onClick={() => {
-                    setActiveSection(section);
-                    contentRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }}
+                  onClick={() => openSection(section)}
+                  aria-current={activeSection === section ? "true" : undefined}
                   className={`text-sm uppercase tracking-wider transition-colors pb-1 ${
                     activeSection === section
                       ? "text-[#3f8f8a] border-b-2 border-[#3f8f8a]"
@@ -68,7 +73,12 @@ export function TestHubProjectPage() {
           ref={contentRef}
           className="max-w-6xl mx-auto px-6 py-16 scroll-mt-[115px]"
         >
-          {activeSection === "discovery" && <TestHubResearch />}
+          {activeSection === "discovery" && (
+            <>
+              <TestHubResearch />
+              <SeeDesignButton onClick={() => openSection("design")} />
+            </>
+          )}
           {activeSection === "design" && <TestHubDesign />}
           {activeSection === "impact" && <TestHubImpact />}
         </div>

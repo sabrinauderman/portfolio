@@ -35,7 +35,7 @@ const TESTS: Test[] = [
   { id: "t2", type: "Product Test", game: "Ant Empire", icon: "#f59e0b", color: "#7c3aed", label: "Product Test 0.3.1", meta: "Facebook · Android · GB,CA", start: 0, end: 21, unbalanced: [] },
   { id: "t3", type: "Technical Test", game: "Pocket Golf", icon: "#22c55e", color: "#2563eb", label: "Technical Test 2.1.1", meta: "AppLovin · Android · PH", start: 0, end: 21, unbalanced: [] },
   { id: "t4", type: "Version Comparison", game: "Harbor Hop", icon: "#0ea5e9", color: "#f97316", pills: [["50%", "1.5.2"], ["50%", "1.5.0"]], label: "", meta: "AppLovin · Android · GB,CA", start: 0, end: 9, unbalanced: [0, 1] },
-  { id: "t5", type: "AB Test", game: "Ant Empire", icon: "#f59e0b", color: "#eab308", pills: [["Prod", "100%"]], label: "AB Test: Shop_Price_Anchor", meta: "iOS · CA,GB", start: 0, end: 21, unbalanced: [3, 4, 5] },
+  { id: "t5", type: "AB Test", game: "Ant Empire", icon: "#f59e0b", color: "#eab308", pills: [["Prod", "100%"]], label: "AB Test: Shop_Price_Anchor", meta: "iOS · CA,GB", start: 0, end: 21, unbalanced: [3, 4, 5, 17] },
   { id: "t6", type: "Version Comparison", game: "Pocket Golf", icon: "#22c55e", color: "#65a30d", pills: [["50%", "2.2.0"], ["50%", "2.1.1"]], label: "", meta: "AppLovin · Android · GB,CA", start: 10, end: 21, unbalanced: [10, 11] },
   { id: "t7", type: "Product Test", game: "Sky Stack", icon: "#ec4899", color: "#0d9488", label: "Product Test 0.1.0", meta: "Facebook · iOS · US", start: 1, end: 6, unbalanced: [] },
   { id: "t8", type: "Technical Test", game: "Sky Stack", icon: "#ec4899", color: "#db2777", label: "Technical Test 0.1.2", meta: "AppLovin · Android · BR", start: 2, end: 12, unbalanced: [] },
@@ -184,6 +184,8 @@ function metricsFor(t: Test) {
     const lift = (r() - 0.4) * 0.16;
     out[m.key] = { main: base, tested: base * (1 + lift) };
   }
+  // ROAS is what a player brings in over what the install cost, so it follows LTV and CPI.
+  for (const arm of ["main", "tested"] as const) out.roas_d7[arm] = out.ltv_d7[arm] / out.cpi[arm];
   const days = effEnd(t) - t.start + 1;
   out.installs.main = Math.round((out.installs.main * days) / 6);
   out.installs.tested = Math.round(out.installs.main * (0.96 + r() * 0.08));
@@ -326,6 +328,8 @@ function TestModal({ test, onClose }: { test: Test; onClose: () => void }) {
   const ret = (k: "main" | "tested") => [1, data.retention_d1[k], data.retention_d3[k], data.retention_d7[k], data.retention_d14[k]];
   const ltvDays = ["D0", "D1", "D3", "D7"];
   const ltv = (k: "main" | "tested") => [data.ltv_d1[k] * 0.45, data.ltv_d1[k], (data.ltv_d1[k] + data.ltv_d7[k]) / 2, data.ltv_d7[k]];
+  const roas = (k: "main" | "tested") => [0.18, 0.42, 0.71, 1].map((share) => share * data.roas_d7[k]);
+  const showRoas = base && test.type !== "AB Test";
   const arms = (fn: (k: "main" | "tested") => number[]): Series[] =>
     base ? [{ label: `${mainLabel} (main)`, color: MAIN, values: fn("main") }, { label: `${testedLabel} (tested)`, color: TESTED, values: fn("tested") }] : [{ label: testedLabel, color: TESTED, values: fn("tested") }];
 
@@ -412,7 +416,12 @@ function TestModal({ test, onClose }: { test: Test; onClose: () => void }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <LineChartBox title="Retention Rate Over Time" cap={1} xLabels={retDays} series={arms(ret)} format={(v) => `${Math.round(v * 100)}%`} />
-            <LineChartBox title={base && test.type !== "AB Test" ? "ROAS Evolution" : "LTV Evolution"} xLabels={ltvDays} series={arms(ltv)} format={(v) => `$${v.toFixed(2)}`} />
+            <LineChartBox
+              title={showRoas ? "ROAS Evolution" : "LTV Evolution"}
+              xLabels={ltvDays}
+              series={arms(showRoas ? roas : ltv)}
+              format={(v) => (showRoas ? `${Math.round(v * 100)}%` : `$${v.toFixed(2)}`)}
+            />
           </div>
 
           <div className="mt-5">
@@ -491,7 +500,7 @@ function TestModal({ test, onClose }: { test: Test; onClose: () => void }) {
 
 export function TestHubPlayground() {
   const [state, setState] = useState<ViewState>("live");
-  const [range, setRange] = useState<Range>("monthly");
+  const [range, setRange] = useState<Range>("weekly");
   const [selected, setSelected] = useState<Test | null>(null);
   const [hidden, setHidden] = useState<TestType[]>([]);
   const [expanded, setExpanded] = useState<number[]>([]);
@@ -544,9 +553,9 @@ export function TestHubPlayground() {
       {/* Product frame */}
       <div className="rounded-xl border border-gray-200 shadow-md overflow-hidden bg-white">
         <div className="overflow-x-auto">
-          <div className="flex min-w-[920px] bg-[#f7f8fa]" style={{ fontFamily: FONT }}>
+          <div className="flex md:min-w-[920px] bg-[#f7f8fa]" style={{ fontFamily: FONT }}>
             {/* Icon rail */}
-            <aside className="w-14 flex-shrink-0 bg-white border-r border-gray-100 flex flex-col items-center pt-5 gap-6 text-gray-700">
+            <aside className="hidden md:flex w-14 flex-shrink-0 bg-white border-r border-gray-100 flex-col items-center pt-5 gap-6 text-gray-700">
               <Icon d="M4 7h16M4 12h16M4 17h16" />
               <div className="h-4" />
               {RAIL.map((d, i) => (
@@ -556,10 +565,10 @@ export function TestHubPlayground() {
 
             <div className="flex-1 min-w-0">
               {/* Top bar */}
-              <header className="flex items-center justify-between gap-4 px-6 h-14 bg-white">
+              <header className="flex items-center justify-between gap-4 px-3 md:px-6 h-14 bg-white">
                 <p className="text-lg text-gray-900">Test Centric Platform</p>
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2 w-64 h-9 px-3 rounded-md bg-gray-100 text-gray-400 text-xs">
+                  <div className="hidden md:flex items-center gap-2 w-64 h-9 px-3 rounded-md bg-gray-100 text-gray-400 text-xs">
                     <Icon d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4" size={16} />
                     Search on Test Hub
                   </div>
@@ -567,10 +576,10 @@ export function TestHubPlayground() {
                   <span className="w-8 h-8 rounded-full bg-gradient-to-br from-rose-200 to-amber-200 border border-white shadow-sm" aria-hidden="true" />
                 </div>
               </header>
-              <div className="h-[3px] bg-white"><div className="h-full w-20 ml-6" style={{ background: ORANGE }} /></div>
+              <div className="h-[3px] bg-white"><div className="h-full w-20 ml-3 md:ml-6" style={{ background: ORANGE }} /></div>
 
               {/* Breadcrumb = type filters */}
-              <div className="flex items-center justify-between gap-3 px-6 py-3 border-y border-gray-100 bg-white">
+              <div className="flex items-center justify-between gap-3 px-3 md:px-6 py-3 border-y border-gray-100 bg-white">
                 <p className="text-[13px]" style={{ color: LINK }}>
                   4 Games <span className="text-gray-400 mx-1">·</span>
                   {TYPES.map((t, i) => {
@@ -599,13 +608,13 @@ export function TestHubPlayground() {
                 </span>
               </div>
 
-              <div className="px-6 py-5">
+              <div className="px-3 md:px-6 py-5">
                 <p className="text-lg text-gray-900">Test Summary</p>
                 <p className="text-xs text-gray-500 mb-4">Calendar view of when tests were running</p>
 
                 <div className="rounded-lg border border-gray-200 bg-white overflow-hidden">
                   {/* Card header */}
-                  <div className="flex items-center justify-between px-4 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 md:px-4 py-3">
                     <p className="text-sm text-gray-900">4 Games</p>
                     <div role="radiogroup" aria-label="Calendar range" className="flex text-[11px]">
                       {(["monthly", "weekly", "daily"] as Range[]).map((r, i) => (
@@ -614,7 +623,7 @@ export function TestHubPlayground() {
                           role="radio"
                           aria-checked={range === r}
                           onClick={() => { setSelected(null); setRange(r); }}
-                          className={`px-3 py-1.5 border uppercase tracking-wide transition-colors ${i === 0 ? "rounded-l" : ""} ${i === 2 ? "rounded-r" : ""} ${i > 0 ? "-ml-px" : ""}`}
+                          className={`px-2.5 md:px-3 py-1.5 border uppercase tracking-wide transition-colors ${i === 0 ? "rounded-l" : ""} ${i === 2 ? "rounded-r" : ""} ${i > 0 ? "-ml-px" : ""}`}
                           style={range === r ? { background: ORANGE, borderColor: ORANGE, color: "#fff" } : { borderColor: "#f5b48f", color: ORANGE }}
                         >
                           {r}
@@ -628,13 +637,13 @@ export function TestHubPlayground() {
                     <span className="text-gray-400" aria-hidden="true">‹</span>
                     <p className="text-sm">{title}</p>
                     <span className="text-gray-400" aria-hidden="true">›</span>
-                    <span className="absolute right-4 text-[11px] px-2.5 py-1 rounded border" style={{ borderColor: "#f5b48f", color: ORANGE }}>TODAY</span>
+                    <span className="hidden md:inline absolute right-4 text-[11px] px-2.5 py-1 rounded border" style={{ borderColor: "#f5b48f", color: ORANGE }}>TODAY</span>
                   </div>
 
                   {/* Weekday header */}
                   {range !== "daily" && (
                     <div className="grid grid-cols-7 border-b border-gray-100 text-[11px] text-gray-600">
-                      {WEEKDAYS.map((d) => <div key={d} className="px-3 py-2">{d}</div>)}
+                      {WEEKDAYS.map((d) => <div key={d} className="px-1 md:px-3 py-2 text-center md:text-left">{d}</div>)}
                     </div>
                   )}
 
@@ -692,7 +701,7 @@ export function TestHubPlayground() {
                               {Array.from({ length: 7 }, (_, i) => {
                                 const d = w + i;
                                 return (
-                                  <div key={i} className="px-3 pt-2 pb-1.5">
+                                  <div key={i} className="px-1 md:px-3 pt-2 pb-1.5 text-center md:text-left">
                                     {d < MONTH_DAYS && (
                                       <span className={d === TODAY ? "inline-flex w-5 h-5 items-center justify-center rounded-full text-white" : ""} style={d === TODAY ? { background: "#dc2626" } : undefined}>
                                         {dayNum(d)}
@@ -702,7 +711,7 @@ export function TestHubPlayground() {
                                 );
                               })}
                             </div>
-                            <div className="relative px-3 pb-2 space-y-[5px] min-h-[40px]">
+                            <div className="relative px-1 md:px-3 pb-2 space-y-[5px] min-h-[40px]">
                               {shown.map((t) => (
                                 <div key={t.id} className="grid grid-cols-7">
                                   <Bar t={t} from={w} to={last} selected={selected} onClick={() => pick(t)} />

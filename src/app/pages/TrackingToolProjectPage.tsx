@@ -1,16 +1,17 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router";
 import { TrackingToolHero } from "../components/tracking-tool/TrackingToolHero";
 import { TrackingToolProjectOverview } from "../components/tracking-tool/TrackingToolProjectOverview";
 import { TrackingToolResearch } from "../components/tracking-tool/TrackingToolResearch";
 import { TrackingToolDesign } from "../components/tracking-tool/TrackingToolDesign";
+import { CaseAtAGlance } from "../components/case/CaseAtAGlance";
+import { SeeDesignButton } from "../components/case/SeeDesignButton";
+import { CASE_TABS, useCaseTabs } from "../components/case/useCaseTabs";
+import mainScreen from "@/assets/13ea1494f77e74c75cc4b6c229fae9de3e2ae247.png";
 import { TrackingToolImpact } from "../components/tracking-tool/TrackingToolImpact";
 
 export function TrackingToolProjectPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] = useState<
-    "discovery" | "design" | "impact"
-  >("discovery");
+  const { contentRef, activeSection, openSection } = useCaseTabs();
 
   return (
     <div className="min-h-screen bg-white">
@@ -34,22 +35,26 @@ export function TrackingToolProjectPage() {
 
       <div className="pt-20">
         <TrackingToolHero />
+        <CaseAtAGlance
+          accent="#d4834f"
+          accentText="#a65a2a"
+          problem="QA set up every event attribute as a filter by hand, and most errors came from one missed attribute."
+          role="Product Designer."
+          result="Filters are set up automatically, so QA no longer builds each one by hand."
+          image={mainScreen}
+          imageAlt="Tracking Tool list of tracking updates"
+        />
         <TrackingToolProjectOverview />
 
         {/* Tab Navigation */}
         <nav className="sticky top-[59px] z-40 bg-white border-y border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
           <div className="max-w-6xl mx-auto px-6 py-4">
             <div className="flex gap-8">
-              {(["discovery", "design", "impact"] as const).map((section) => (
+              {CASE_TABS.map((section) => (
                 <button
                   key={section}
-                  onClick={() => {
-                    setActiveSection(section);
-                    contentRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }}
+                  onClick={() => openSection(section)}
+                  aria-current={activeSection === section ? "true" : undefined}
                   className={`text-sm uppercase tracking-wider transition-colors pb-1 ${
                     activeSection === section
                       ? "text-[#d4834f] border-b-2 border-[#d4834f]"
@@ -68,7 +73,12 @@ export function TrackingToolProjectPage() {
           ref={contentRef}
           className="max-w-6xl mx-auto px-6 py-16 scroll-mt-[115px]"
         >
-          {activeSection === "discovery" && <TrackingToolResearch />}
+          {activeSection === "discovery" && (
+            <>
+              <TrackingToolResearch />
+              <SeeDesignButton onClick={() => openSection("design")} />
+            </>
+          )}
           {activeSection === "design" && <TrackingToolDesign />}
           {activeSection === "impact" && <TrackingToolImpact />}
         </div>

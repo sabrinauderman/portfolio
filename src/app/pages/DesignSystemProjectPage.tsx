@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 
 const ACCENT = "#ff6347";
+const ACCENT_TEXT = "#c72b0f"; // primary 800, readable as small text on white
 
 // Madbox Design System tokens, rendered live on this page.
 const primary: [string, string][] = [
@@ -21,7 +22,7 @@ const typeScale: [string, number, number][] = [
 
 const principles = [
   ["Fast", "Token-based, so a theme changes in minutes, not hours."],
-  ["Accessible", "WCAG AA color contrast and built-in focus states on every interactive element."],
+  ["Accessible", "Built-in focus states on every interactive element."],
   ["Minimal", "Three color groups, a clear text scale and an 8px grid: simple to learn and to maintain."],
 ];
 
@@ -233,7 +234,7 @@ function Section({
           style={{ background: `linear-gradient(to bottom, ${ACCENT}, ${ACCENT}33)` }}
         />
         <div className="flex-1">
-          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: ACCENT }}>
+          <p className="text-xs uppercase tracking-wider mb-1" style={{ color: ACCENT_TEXT }}>
             {String(index).padStart(2, "0")}
           </p>
           <h3 className="text-2xl font-light text-gray-900 mb-2">{title}</h3>

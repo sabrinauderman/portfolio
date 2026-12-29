@@ -183,7 +183,7 @@ export default function Tq() {
                         <TextText text="🎮" />
                         <div className="h-[16px] relative shrink-0 w-[126px]" data-name="Text">
                           <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
-                            <p className="-translate-x-1/2 absolute font-['Menlo:Regular',sans-serif] leading-[16px] left-[61px] not-italic text-[#66758a] text-[12px] text-center top-0 w-[130px]">elemente_upgraded</p>
+                            <p className="-translate-x-1/2 absolute font-['Menlo:Regular',sans-serif] leading-[16px] left-[61px] not-italic text-[#66758a] text-[12px] text-center top-0 w-[130px]">element_upgraded</p>
                           </div>
                         </div>
                         <Icon1 />

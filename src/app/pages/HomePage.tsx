@@ -3,6 +3,39 @@ import React from "react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Link } from "react-router";
 import profilePhoto from "@/assets/f91297a2be5d7c5447fd32ef8243483fe0075623.png";
+import testHubScreen from "@/assets/test-hub/home.jpg";
+import remoteSettingsScreen from "@/assets/remote-settings/validation-gate.jpg";
+import trackingToolScreen from "@/assets/13ea1494f77e74c75cc4b6c229fae9de3e2ae247.png";
+
+const selectedWork = [
+  {
+    id: "test-hub",
+    title: "Test Hub",
+    result:
+      "Game Managers read their own test results without asking Analytics. 8 games, launched in 4 months.",
+    color: "#3f8f8a",
+    image: testHubScreen,
+    alt: "Test Hub home with the calendar of running tests",
+  },
+  {
+    id: "remote-settings",
+    title: "Remote Settings",
+    result:
+      "On 30 real issues, the old process caught 4. The new check catches 26. Tested, not launched.",
+    color: "#5b7fa6",
+    image: remoteSettingsScreen,
+    alt: "Save blocked by the validation check, with the list of problems",
+  },
+  {
+    id: "tracking-tool",
+    title: "Tracking Tool",
+    result:
+      "Event filters are set up automatically, so QA no longer builds each one by hand.",
+    color: "#d4834f",
+    image: trackingToolScreen,
+    alt: "Tracking Tool list of tracking updates",
+  },
+];
 
 export function HomePage() {
   return (
@@ -26,7 +59,7 @@ export function HomePage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 pt-32 pb-24">
+      <section className="max-w-6xl mx-auto px-6 pt-32 pb-16">
         <div className="space-y-8">
           {/* Availability */}
           <a
@@ -54,11 +87,18 @@ export function HomePage() {
             </div>
           </div>
 
-          <p className="text-2xl text-gray-600 max-w-2xl leading-relaxed">
-            Product Designer with a PM&apos;s toolkit. I design systems, not
-            just screens, and take them from discovery to a polished launch.
-          </p>
-          <div className="flex gap-4 pt-4">
+          <div className="space-y-4 max-w-3xl">
+            <p className="text-2xl text-gray-600 leading-relaxed">
+              I design data-heavy tools and run the product side too. At Madbox
+              I was the sole designer, and my internal tools were used across
+              studios in several countries, from interns to the CEO.
+            </p>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              Open to Product Designer, Product Manager and hybrid roles in Tel
+              Aviv.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4 pt-4">
             <Link
               to="/projects"
               className="inline-block bg-gray-900 text-white px-8 py-4 rounded-full hover:bg-gray-800 transition-colors text-sm uppercase tracking-wider"
@@ -75,6 +115,49 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Selected work */}
+      <section className="max-w-6xl mx-auto px-6 pb-24" aria-labelledby="selected-work">
+        <h2
+          id="selected-work"
+          className="text-sm uppercase tracking-wider text-gray-500 mb-8"
+        >
+          Selected work
+        </h2>
+        <div className="grid md:grid-cols-2 gap-12">
+          {selectedWork.map((work, i) => (
+            <Link
+              key={work.id}
+              to={`/projects/${work.id}`}
+              className={`group grid gap-6 content-start ${
+                i === 0 ? "md:col-span-2 md:grid-cols-[3fr_2fr] md:gap-12 md:items-center" : ""
+              }`}
+            >
+              <div
+                className="aspect-[16/10] rounded-2xl overflow-hidden bg-white shadow-lg transition-transform group-hover:scale-[1.02]"
+                style={{ borderTop: `4px solid ${work.color}` }}
+              >
+                <ImageWithFallback
+                  src={work.image}
+                  alt={work.alt}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-3xl font-light text-gray-900 group-hover:text-gray-600 transition-colors">
+                  {work.title}
+                </h3>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {work.result}
+                </p>
+                <p className="text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 group-hover:decoration-gray-700 transition-colors">
+                  Read the case
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* About Section */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="grid md:grid-cols-[1fr_2fr] gap-4 md:gap-16">
@@ -83,39 +166,12 @@ export function HomePage() {
               About
             </h2>
           </div>
-          <div className="space-y-6">
-            <p className="text-lg text-gray-700 leading-relaxed">
-              I&apos;m a product designer who thinks in systems: one pattern
-              that scales across every case, interactions that answer the
-              user&apos;s next question, and details like states and microcopy
-              that make a tool feel finished. At Madbox I also started a
-              token-based{" "}
-              <Link
-                to="/projects/design-system"
-                className="underline decoration-gray-300 underline-offset-4 hover:decoration-gray-700 transition-colors"
-              >
-                design system
-              </Link>{" "}
-              for our internal tools, with foundations, 30+ components and
-              shared patterns like the filter bar. I also run the product side, so I
-              own the roadmap, align stakeholders and ground every decision in
-              evidence rather than opinion. I do my best work in technical teams
-              where accountability and iteration matter.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              I fall in love with the problem, not the solution. Before I open
-              Figma, I dig into the pain points myself, map the problem end to
-              end and build the user journeys myself. Only then do I design.
-              AI is a tool in my process, never the one making the calls: it
-              helps me synthesize, prototype and automate, while the judgment
-              stays mine. I prototype in code with Claude Code: this portfolio,
-              including the interactive Test Hub recreation, is built in React.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              I&apos;m looking for teams that value ownership and respect, invest
-              in growth, and embrace what AI can do for product work.
-            </p>
-          </div>
+          <p className="text-lg text-gray-700 leading-relaxed">
+            I start with the problem: I talk to the people who have it, map it
+            end to end, then design the flows and screens. I prototype in code
+            with Claude Code. This site and the Test Hub demo were built that
+            way.
+          </p>
         </div>
       </section>
 

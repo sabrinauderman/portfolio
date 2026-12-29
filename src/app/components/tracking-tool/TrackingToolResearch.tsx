@@ -8,10 +8,10 @@ export function TrackingToolResearch() {
         <h2 className="text-3xl font-light text-[#d4834f]">The Challenge</h2>
         <div className="space-y-6 text-gray-600 leading-relaxed">
           <p>
-            At Madbox, we have a process called "Tracking Update" where we add
-            new events to our games. This involves Analytics Design, Game
-            Developer Implementation, and QA testing—requiring extensive
-            communication across teams. We found the following challenges:
+            At Madbox, new events were added to the games through a process called
+            "Tracking Update". It involved Analytics Design, Game Developer
+            Implementation and QA testing, and needed a lot of communication
+            across teams. We found the following challenges:
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>
@@ -23,15 +23,15 @@ export function TrackingToolResearch() {
               from new implementations and technical refactors
             </li>
             <li>
-              The existing QA process is error-prone and time-intensive due to
+              The existing QA process was error-prone and time-intensive due to
               manual dashboard setup for each event
             </li>
             <li>
-              Decentralized information makes it impossible to efficiently test
+              Decentralized information made it impossible to efficiently test
               past events
             </li>
             <li>
-              The events database can get out of sync and lacks standardization
+              The events database could get out of sync and lacked standardization
             </li>
           </ul>
         </div>
@@ -50,9 +50,9 @@ export function TrackingToolResearch() {
             </div>
             <h3 className="text-xl font-light text-gray-900">QA Testers</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Need to quickly verify that events and parameters are functioning
-              correctly across game versions. Currently spend excessive time
-              manually configuring dashboards for each event they want to test.
+              Needed to quickly verify that events and parameters worked correctly
+              across game versions. Spent too much time manually configuring a
+              dashboard for each event they wanted to test.
             </p>
             <div className="pt-4 border-t border-gray-100">
               <p className="text-xs uppercase tracking-wider text-gray-400 mb-2">
@@ -60,7 +60,7 @@ export function TrackingToolResearch() {
               </p>
               <ul className="text-sm text-gray-600 space-y-1">
                 <li>• Time-intensive manual setup</li>
-                <li>• Can't test historical events</li>
+                <li>• Couldn't test historical events</li>
                 <li>• Scattered information</li>
               </ul>
             </div>
@@ -75,9 +75,9 @@ export function TrackingToolResearch() {
               Game Developers
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Implement tracking events in games and need clear, standardized
-              specifications. Often create separate stories in different
-              databases, leading to fragmented information and potential
+              Implemented tracking events in games and needed clear, standardized
+              specifications. Often created separate stories in different
+              databases, which led to fragmented information and possible
               implementation errors.
             </p>
             <div className="pt-4 border-t border-gray-100">
@@ -99,10 +99,9 @@ export function TrackingToolResearch() {
             </div>
             <h3 className="text-xl font-light text-gray-900">Analytics Team</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Design and maintain event tracking architecture across all games.
-              Struggle with keeping the events database synchronized and
-              ensuring information shared during implementation doesn't get
-              lost.
+              Designed and maintained the event tracking architecture across all
+              games. Struggled to keep the events database in sync and to stop
+              information from getting lost during implementation.
             </p>
             <div className="pt-4 border-t border-gray-100">
               <p className="text-xs uppercase tracking-wider text-gray-400 mb-2">
@@ -130,7 +129,7 @@ export function TrackingToolResearch() {
             </h4>
             <p className="text-sm text-gray-600 leading-relaxed">
               Event specifications, implementation details, and testing results
-              are scattered across multiple tools (Notion, dashboards, separate
+              were scattered across multiple tools (Notion, dashboards, separate
               databases), making it impossible to get a complete picture.
             </p>
           </div>
@@ -139,7 +138,7 @@ export function TrackingToolResearch() {
               Manual Redundancies
             </h4>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Teams spend significant time on repetitive manual work:
+              Teams spent significant time on repetitive manual work:
               configuring dashboards, updating multiple databases, and
               communicating changes across teams.
             </p>
@@ -149,8 +148,8 @@ export function TrackingToolResearch() {
               Reactive, Not Proactive
             </h4>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Problems with events are only discovered after deployment, when
-              parameters fail to arrive or technical refactors break existing
+              Problems with events were only discovered after deployment, when
+              parameters failed to arrive or technical refactors broke existing
               implementations.
             </p>
           </div>
@@ -159,8 +158,8 @@ export function TrackingToolResearch() {
               No Historical Testing
             </h4>
             <p className="text-sm text-gray-600 leading-relaxed">
-              The current process makes it impossible to verify older events,
-              creating blind spots and potential technical debt as games evolve.
+              The process made it impossible to verify older events, creating
+              blind spots and potential technical debt as games evolved.
             </p>
           </div>
         </div>

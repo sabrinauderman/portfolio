@@ -16,7 +16,7 @@ export function TestHubProjectOverview() {
               Timeline
             </h3>
             <p className="text-gray-900">4 months to launch</p>
-            <p className="text-sm text-gray-500">Live since 2026 · v1.5 in progress</p>
+            <p className="text-sm text-gray-500">Live since 2026 · v1.5 in progress when I left</p>
           </div>
           <div>
             <h3 className="text-sm uppercase tracking-wider text-gray-400 mb-3">

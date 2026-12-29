@@ -1,10 +1,10 @@
 import React from "react";
 
-import imgLoFiTelas from "@/assets/b1c753d4ed281d87f29200536a10cc6a9cdcbe8f.png";
-import imgPrototipoFinal from "@/assets/9c359b521abb2b146e903e24b9308fdb15260569.png";
-import imgPrototipoFinal2 from "@/assets/0e3d4dab781740ac2bffa8fb5493bdae65e15523.png";
-import imgEvolucaoLogo from "@/assets/08dcf60749fd45a62dcc55ad5be7f066f69ebcbe.png";
-import imgCores from "@/assets/e2b7679f175000a21ce72aece0999d5c38f23e32.png";
+import imgLoFiScreens from "@/assets/b1c753d4ed281d87f29200536a10cc6a9cdcbe8f.png";
+import imgFinalPrototype from "@/assets/9c359b521abb2b146e903e24b9308fdb15260569.png";
+import imgFinalPrototype2 from "@/assets/0e3d4dab781740ac2bffa8fb5493bdae65e15523.png";
+import imgLogoEvolution from "@/assets/08dcf60749fd45a62dcc55ad5be7f066f69ebcbe.png";
+import imgColors from "@/assets/e2b7679f175000a21ce72aece0999d5c38f23e32.png";
 import imgSecondaryColor from "@/assets/3d63493d25c5c349decab93fc881d4109de6212b.png";
 
 export function CultiveDesign() {
@@ -73,7 +73,7 @@ export function CultiveDesign() {
 
           <div className="bg-white rounded-xl shadow-lg p-6">
             <img
-              src={imgLoFiTelas}
+              src={imgLoFiScreens}
               alt="Low-fidelity wireframes"
               className="w-full h-auto rounded-lg"
             />
@@ -96,19 +96,22 @@ export function CultiveDesign() {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white rounded-xl shadow-lg p-4">
               <img
-                src={imgPrototipoFinal}
-                alt="Final prototype screens set 1"
+                src={imgFinalPrototype}
+                alt="Onboarding, interests and home screens"
                 className="w-full h-auto rounded-lg"
               />
             </div>
             <div className="bg-white rounded-xl shadow-lg p-4">
               <img
-                src={imgPrototipoFinal2}
-                alt="Final prototype screens set 2"
+                src={imgFinalPrototype2}
+                alt="Place, walk and visited places screens"
                 className="w-full h-auto rounded-lg"
               />
             </div>
           </div>
+          <p className="text-sm text-gray-600">
+            The app is in Portuguese. First set: onboarding, choosing interests (“Tell us a bit about you”) and the home screen with places nearby. Second set: location permission, a place, starting the walk and marking the places visited.
+          </p>
         </div>
       </section>
 
@@ -131,7 +134,7 @@ export function CultiveDesign() {
             </h3>
             <div className="bg-white rounded-xl shadow-lg p-6 max-w-3xl mx-auto">
               <img
-                src={imgEvolucaoLogo}
+                src={imgLogoEvolution}
                 alt="Cultive logo evolution"
                 className="w-full h-auto rounded-lg"
               />
@@ -146,7 +149,7 @@ export function CultiveDesign() {
               </h3>
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <img
-                  src={imgCores}
+                  src={imgColors}
                   alt="Primary color palette"
                   className="w-full h-auto rounded-lg"
                 />
