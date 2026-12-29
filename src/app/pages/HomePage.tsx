@@ -166,12 +166,20 @@ export function HomePage() {
               About
             </h2>
           </div>
-          <p className="text-lg text-gray-700 leading-relaxed">
-            I start with the problem: I talk to the people who have it, map it
-            end to end, then design the flows and screens. I prototype in code
-            with Claude Code. This site and the Test Hub demo were built that
-            way.
-          </p>
+          <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
+            <p>
+              I start with people. I sit down with the ones who have the problem
+              and ask them to show me where it hurts. Then I map it end to end
+              and design the flows and screens.
+            </p>
+            <p>
+              AI makes me faster. I use Claude to synthesize research and to
+              prototype in code, and that's how I built this site and the Test
+              Hub demo. What to build, what to cut and when to wait are still my
+              calls. In Test Hub, I held the launch for a week because the
+              numbers didn't match yet.
+            </p>
+          </div>
         </div>
       </section>
 
