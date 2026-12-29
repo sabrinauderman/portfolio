@@ -6,10 +6,11 @@ import profilePhoto from "@/assets/f91297a2be5d7c5447fd32ef8243483fe0075623.png"
 import testHubScreen from "@/assets/test-hub/home.jpg";
 import remoteSettingsScreen from "@/assets/remote-settings/validation-gate.jpg";
 import trackingToolScreen from "@/assets/13ea1494f77e74c75cc4b6c229fae9de3e2ae247.png";
+import countingLandScreen from "@/assets/868a48a727e9336537459cfa3c0a01865a90d3fd.png";
 
 const selectedWork = [
   {
-    id: "test-hub",
+    path: "/projects/test-hub",
     title: "Test Hub",
     result:
       "Game Managers read their own test results without asking Analytics. 8 games, launched in 4 months.",
@@ -18,7 +19,7 @@ const selectedWork = [
     alt: "Test Hub home with the calendar of running tests",
   },
   {
-    id: "remote-settings",
+    path: "/projects/remote-settings",
     title: "Remote Settings",
     result:
       "On 30 real issues, the old process caught 4. The new check catches 26. Tested, not launched.",
@@ -27,13 +28,22 @@ const selectedWork = [
     alt: "Save blocked by the validation check, with the list of problems",
   },
   {
-    id: "tracking-tool",
+    path: "/projects/tracking-tool",
     title: "Tracking Tool",
     result:
       "Event filters are set up automatically, so QA no longer builds each one by hand.",
     color: "#d4834f",
     image: trackingToolScreen,
     alt: "Tracking Tool list of tracking updates",
+  },
+  {
+    path: "/projects/game-design/counting-land",
+    title: "Counting Land",
+    result:
+      "An iPad app, in Portuguese, that teaches counting to children with Down Syndrome through play.",
+    color: "#8b6b87",
+    image: countingLandScreen,
+    alt: "Counting Land screen for choosing a number from 1 to 10",
   },
 ];
 
@@ -74,28 +84,31 @@ export function HomePage() {
           </a>
 
           {/* Name with Profile Photo */}
-          <div className="flex items-center gap-6">
-            <h1 className="text-5xl md:text-7xl font-light tracking-tight text-gray-900">
-              Sabrina Uderman
-            </h1>
-            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-gray-200 flex-shrink-0">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-gray-200 flex-shrink-0">
               <ImageWithFallback
                 src={profilePhoto}
                 alt="Sabrina Uderman"
                 className="w-full h-full object-cover"
               />
             </div>
+            <p className="text-xl md:text-2xl font-light tracking-tight text-gray-900">
+              Sabrina Uderman
+            </p>
           </div>
+
+          <h1 className="text-5xl md:text-7xl font-light tracking-tight text-gray-900">
+            Give me the messy problem.
+          </h1>
 
           <div className="space-y-4 max-w-3xl">
             <p className="text-2xl text-gray-600 leading-relaxed">
-              I design data-heavy tools and run the product side too. At Madbox
-              I was the sole designer, and my internal tools were used across
-              studios in several countries, from interns to the CEO.
+              I find what's really wrong, design the fix and prototype it in
+              code.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Open to Product Designer, Product Manager and hybrid roles in Tel
-              Aviv.
+              Product design + product management. 5 years, with work for Apple
+              and IBM. Open to roles in Tel Aviv.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 pt-4">
@@ -126,10 +139,10 @@ export function HomePage() {
         <div className="grid md:grid-cols-2 gap-12">
           {selectedWork.map((work, i) => (
             <Link
-              key={work.id}
-              to={`/projects/${work.id}`}
+              key={work.path}
+              to={work.path}
               className={`group grid gap-6 content-start ${
-                i === 0 ? "md:col-span-2 md:grid-cols-[3fr_2fr] md:gap-12 md:items-center" : ""
+                i === 0 || i === 3 ? "md:col-span-2 md:grid-cols-[3fr_2fr] md:gap-12 md:items-center" : ""
               }`}
             >
               <div
@@ -166,20 +179,9 @@ export function HomePage() {
               About
             </h2>
           </div>
-          <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-            <p>
-              I start with people. I sit down with the ones who have the problem
-              and ask them to show me where it hurts. Then I map it end to end
-              and design the flows and screens.
-            </p>
-            <p>
-              AI makes me faster. I use Claude to synthesize research and to
-              prototype in code, and that's how I built this site and the Test
-              Hub demo. What to build, what to cut and when to wait are still my
-              calls. In Test Hub, I held the launch for a week because the
-              numbers didn't match yet.
-            </p>
-          </div>
+          <p className="text-lg text-gray-700 leading-relaxed">
+            I use AI to move faster. The final touch is always mine.
+          </p>
         </div>
       </section>
 
