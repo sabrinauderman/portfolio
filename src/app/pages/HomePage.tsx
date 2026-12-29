@@ -97,20 +97,14 @@ export function HomePage() {
             </p>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-light tracking-tight text-gray-900">
-            Give me the messy problem.
+          <h1 className="max-w-4xl text-balance text-4xl md:text-6xl font-light tracking-tight leading-tight text-gray-900">
+            I design products and help decide what's worth building.
           </h1>
 
-          <div className="space-y-4 max-w-3xl">
-            <p className="text-2xl text-gray-600 leading-relaxed">
-              I find what's really wrong, design the fix and prototype it in
-              code.
-            </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              Product design + product management. 5 years, with work for Apple
-              and IBM. Open to roles in Tel Aviv.
-            </p>
-          </div>
+          <p className="max-w-3xl text-xl text-gray-600 leading-relaxed">
+            Product designer with a PM's toolkit. 5 years, with work for Apple
+            and IBM. Open to roles in Tel Aviv.
+          </p>
           <div className="flex flex-wrap gap-4 pt-4">
             <Link
               to="/projects"
